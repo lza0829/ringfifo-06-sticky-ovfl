@@ -387,3 +387,34 @@ body {
   .twin { grid-template-columns: 1fr; }
   .meter-row { grid-template-columns: 1fr; }
 }
+
+/* 粘滞旗位与同轮轮次 */
+.meter .v.small { font-size: 0.92rem; }
+.meter .v.sticky { color: var(--copper-deep); }
+.meter.flag.lit { border-color: var(--copper-deep); background: rgba(196, 92, 42, 0.12); }
+
+.round-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+.round {
+  border: 1px solid #b7ad9f;
+  border-left-width: 4px;
+  background: rgba(255, 252, 247, 0.6);
+  padding: 0.45rem 0.55rem;
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+}
+.round.ok { border-left-color: var(--ok); }
+.round.bad { border-left-color: var(--bad); }
+.round .r-k { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+.round .r-v { color: var(--ink); }
+.round .r-t { color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+.wave-board td.flag-on { color: #ffb27a; font-weight: 600; }
+.wave-board td.wrap { white-space: normal; }
+.wave-board tr.risk td { background: rgba(196, 92, 42, 0.16); }
+.plain-table tr.risk-row td { background: rgba(161, 58, 58, 0.08); }

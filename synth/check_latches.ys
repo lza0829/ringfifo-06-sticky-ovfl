@@ -1,8 +1,10 @@
 # yosys 综合脚本：读入环队，检查锁存推断
+# 与后端一致：不得把 PROC_DLATCH 之类的 pass 名当作锁存单元；
+# 用 select -assert-none 对真实 $_DLATCH_* 单元硬断言。
 read_verilog ../rtl/ring_fifo.v ../rtl/ring_fifo_top.v
 hierarchy -check -top ring_fifo_top
 proc; opt; fsm; opt; memory; opt
 techmap; opt
 stat
-# 导出检查用日志；真正锁存检测由后端解析 yosys 警告/单元
+select -assert-none t:$_DLATCH_ t:$_DLATCH_P_ t:$_DLATCH_N_
 write_verilog -noattr /tmp/ringfifo_synth_out.v
